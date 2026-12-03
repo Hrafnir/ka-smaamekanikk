@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183a30">
+  <meta name="description" content="Kristian og Adrian er to 13-åringer med sans for småmekanikk. Bli kjent med elevbedriften og se hvilke småmaskiner de vil prøve å reparere.">
+  <title>K&amp;A Småmekanikk – Kristian og Adrians elevbedrift</title>
+  <link rel="icon" href="assets/merke.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/verksted.jpg" as="image">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body id="topp">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wrench" viewBox="0 0 24 24"><path d="M20.6 3.4a6 6 0 0 1-7.3 7.9l-8.1 8.1a2.1 2.1 0 0 1-3-3l8.1-8.1a6 6 0 0 1 7.9-7.2l-3.6 3.6.7 2.4 2.4.7z" transform="translate(1 1) scale(.94)"/></symbol>
+    <symbol id="tag" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L3 10z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></symbol>
+  </svg>
+  <a class="skip" href="#innhold">Hopp til innhold</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#topp" aria-label="K og A Småmekanikk, til toppen">
+        <img src="assets/merke.svg" width="43" height="43" alt="">
+        <span><b>K&amp;A</b><span>Småmekanikk</span></span>
+      </a>
+      <nav aria-label="Hovedmeny">
+        <a href="#reparasjoner">Reparasjoner</a>
+        <a href="#om-oss">Om oss</a>
+        <a class="nav-price" href="#pris"><svg class="icon" aria-hidden="true"><use href="#tag"/></svg>Pris og avtale</a>
+      </nav>
+    </div>
+  </header>
+  <main id="innhold">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-label">Kristian &amp; Adrians elevbedrift</p>
+          <h1 id="hero-title">Små motorer.<br><em>Nye sjanser.</em></h1>
+          <p class="intro">Vi er to 13-åringer som liker å skru. Når klipperen fusker eller motorsaga streiker, vil vi gjerne prøve å få den i gang igjen.</p>
+          <div class="hero-actions">
+            <a class="button" href="#reparasjoner"><svg class="icon" aria-hidden="true"><use href="#wrench"/></svg>Se eksempler</a>
+            <a class="text-link" href="#pris">Slik fungerer det</a>
+          </div>
+        </div>
+        <figure class="workshop">
+          <img src="assets/verksted.jpg" alt="En oransje småmotor på en slitt arbeidsbenk med verktøy." width="1440" height="960" fetchpriority="high">
+          <figcaption><span class="viewfinder" aria-hidden="true"></span>Småmotor · Illustrasjonsfoto</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="services wrap" id="reparasjoner" aria-labelledby="services-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Reparasjoner</p><h2 id="services-title">På arbeidsbenken</h2></div>
+        <p>Her er noen av maskinene vi gjerne prøver oss på. Velg en for å se et eksempel.</p>
+      </div>
+      <div class="machines">
+        <details class="machine">
+          <summary>
+            <span class="drawing"><img src="assets/gressklipper.png" alt="" width="480" height="270" loading="lazy"></span>
+            <span class="machine-heading"><strong>Gressklippere</strong><span class="toggle" aria-hidden="true"></span></span>
+          </summary>
+          <p>Klipperen startet i fjor, men nå er det stille når du drar i snora. Vi kan undersøke hva som hindrer den i å starte.</p>
+        </details>
+        <details class="machine">
+          <summary>
+            <span class="drawing"><img src="assets/motorsag.png" alt="" width="480" height="270" loading="lazy"></span>
+            <span class="machine-heading"><strong>Motorsager</strong><span class="toggle" aria-hidden="true"></span></span>
+          </summary>
+          <p>Saga starter, men stopper så fort du slipper gassen. Vi kan prøve å finne ut hvorfor motoren går ujevnt.</p>
+        </details>
+        <details class="machine">
+          <summary>
+            <span class="drawing"><img src="assets/gresstrimmer.png" alt="" width="480" height="270" loading="lazy"></span>
+            <span class="machine-heading"><strong>Gresstrimmere</strong><span class="toggle" aria-hidden="true"></span></span>
+          </summary>
+          <p>Trimmeren går, men tråden mates ikke ut. Vi kan se på spolen og undersøke om noe har satt seg fast i trimmerhodet.</p>
+        </details>
+      </div>
+      <p class="other"><svg class="icon" aria-hidden="true"><use href="#wrench"/></svg><span><strong>Annen småmekanikk?</strong> Vi vurderer gjerne andre småmaskiner også.</span></p>
+    </section>
+    <section class="pricing" id="pris" aria-labelledby="price-title">
+      <div class="wrap price-grid">
+        <div class="price-intro">
+          <p class="eyebrow">Pris og avtale</p>
+          <h2 id="price-title">Hva koster det?</h2>
+          <p>Vi avtaler to beløp med deg før vi begynner. Da vet du hva du betaler i begge tilfeller.</p>
+        </div>
+        <dl class="rates">
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#wrench"/></svg>Hvis vi ikke får det til</dt><dd>Du betaler en liten sum for tiden vi har brukt på å undersøke maskinen og prøve å reparere den.</dd></div>
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Hvis reparasjonen lykkes</dt><dd>Du betaler den høyere totalprisen vi avtalte for en vellykket reparasjon.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="about wrap" id="om-oss" aria-labelledby="about-title">
+      <div><p class="eyebrow">Om oss</p><h2 id="about-title">Kristian &amp; Adrian</h2></div>
+      <div class="about-copy"><p>Vi er begge 13 år og har erfaring med småmekanikk. Gjennom elevbedriften vil vi bruke det vi kan og lære mer ved å skru på ekte maskiner.</p><p><strong>Vi kan ikke garantere at reparasjonen lykkes.</strong> Noen feil er større enn vi kan håndtere, selv om vi gjør et ordentlig forsøk.</p></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#topp" aria-label="K og A Småmekanikk, til toppen"><img src="assets/merke.svg" alt="" width="36" height="36"><span><b>K&amp;A</b><span>Småmekanikk</span></span></a>
+      <p><strong>Konseptside for elevbedriften.</strong> Kontaktinformasjon kommer senere.</p>
+    </div>
+  </footer>
+</body>
+</html>
