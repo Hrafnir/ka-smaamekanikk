@@ -126,6 +126,8 @@ h2 { font-size: clamp(2.85rem, 4.25vw, 4.5rem); letter-spacing: -.015em; margin-
 footer { background: #19382e; color: var(--paper); padding-block: 1.65rem; }
 .footer-inner p { font-size: .93rem; color: #d7e1d4; }
 .footer-inner strong { color: var(--paper); }
+.contact { display: grid; font-style: normal; }
+.contact a { display: inline-block; padding-block: .45rem; color: var(--copper); font-weight: 700; white-space: nowrap; text-underline-offset: .2em; }
 @media (max-width: 54rem) {
   .wrap { width: calc(100% - 3rem); }
   .hero-inner { gap: 1.8rem; grid-template-columns: 1fr .92fr; }
