@@ -3,108 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183a30">
-  <meta name="description" content="Kristian og Adrian er to 13-åringer med sans for småmekanikk. Bli kjent med elevbedriften og se hvilke småmaskiner de vil prøve å reparere.">
+  <meta name="theme-color" content="#101112">
+  <meta name="description" content="Kristian og Adrian er to 13-åringer med sans for småmekanikk. Se hvilke maskiner vi kan prøve å reparere, og hvordan vi avtaler pris.">
   <title>K&amp;A Småmekanikk – Kristian og Adrians elevbedrift</title>
   <link rel="icon" href="assets/merke.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/verksted.jpg" as="image">
-  <link rel="stylesheet" href="stil.css">
+  <link rel="preload" href="assets/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css?v=2">
+  <script src="verksted.js" defer></script>
 </head>
 <body id="topp">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="wrench" viewBox="0 0 24 24"><path d="M20.6 3.4a6 6 0 0 1-7.3 7.9l-8.1 8.1a2.1 2.1 0 0 1-3-3l8.1-8.1a6 6 0 0 1 7.9-7.2l-3.6 3.6.7 2.4 2.4.7z" transform="translate(1 1) scale(.94)"/></symbol>
-    <symbol id="tag" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L3 10z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
   </svg>
   <a class="skip" href="#innhold">Hopp til innhold</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="#topp" aria-label="K og A Småmekanikk, til toppen">
         <img src="assets/merke.svg" width="43" height="43" alt="">
-        <span><b>K&amp;A</b><span>Småmekanikk</span></span>
+        <span>K&amp;A <b>Småmekanikk</b></span>
       </a>
-      <nav aria-label="Hovedmeny">
+      <nav id="meny" aria-label="Hovedmeny">
         <a href="#reparasjoner">Reparasjoner</a>
+        <a href="#pris">Pris og avtale</a>
         <a href="#om-oss">Om oss</a>
-        <a class="nav-price" href="#pris"><svg class="icon" aria-hidden="true"><use href="#tag"/></svg>Pris og avtale</a>
       </nav>
+      <a class="contact-link" href="#kontakt">Kontakt <svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <button class="menu-toggle" aria-label="Meny" aria-expanded="false" aria-controls="meny" hidden><span></span><span></span></button>
     </div>
   </header>
   <main id="innhold">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-label">Kristian &amp; Adrians elevbedrift</p>
+          <p class="eyebrow">Kristian og Adrians elevbedrift</p>
           <h1 id="hero-title">Små motorer.<br><em>Nye sjanser.</em></h1>
           <p class="intro">Vi er to 13-åringer som liker å skru. Når klipperen fusker eller motorsaga streiker, vil vi gjerne prøve å få den i gang igjen.</p>
           <div class="hero-actions">
-            <a class="button" href="#reparasjoner"><svg class="icon" aria-hidden="true"><use href="#wrench"/></svg>Se eksempler</a>
-            <a class="text-link" href="#kontakt">Kontakt oss</a>
+            <a class="button primary" href="#reparasjoner">Se hva vi skrur på <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button secondary" href="#pris">Slik fungerer det</a>
           </div>
         </div>
-        <figure class="workshop">
-          <img src="assets/verksted.jpg" alt="En oransje småmotor på en slitt arbeidsbenk med verktøy." width="1440" height="960" fetchpriority="high">
-          <figcaption><span class="viewfinder" aria-hidden="true"></span>Småmotor · Illustrasjonsfoto</figcaption>
-        </figure>
+        <div class="showcase" role="region" aria-label="Utforsk maskinene" aria-roledescription="bildekarusell">
+          <div class="stage">
+            <img id="maskin" src="assets/maskiner/motorsag-1536.webp" srcset="assets/maskiner/motorsag-900.webp 900w, assets/maskiner/motorsag-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 66vw" width="1536" height="1024" fetchpriority="high" alt="Oransje motorsag med sverdet vendt mot venstre. Bearbeidet elevfoto.">
+            <div class="points"></div>
+            <div class="annotation" id="forklaring" hidden>
+              <strong></strong>
+              <p></p>
+              <button aria-label="Lukk forklaring"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+            </div>
+          </div>
+          <div class="carousel-controls" hidden>
+            <span class="readout" aria-live="polite" aria-atomic="true"><span class="counter">01</span> <span class="divider">/</span> 04 <strong>Motorsag</strong></span>
+            <button class="round prev" aria-label="Forrige maskin"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="round next" aria-label="Neste maskin"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
       </div>
     </section>
+
     <section class="services wrap" id="reparasjoner" aria-labelledby="services-title">
       <div class="section-head">
-        <div><p class="eyebrow">Reparasjoner</p><h2 id="services-title">På arbeidsbenken</h2></div>
-        <p>Her er noen av maskinene vi gjerne prøver oss på. Velg en for å se et eksempel.</p>
+        <h2 id="services-title">På arbeidsbenken</h2>
+        <div class="views" role="group" aria-label="Vis maskiner som" hidden>
+          <button aria-pressed="true" data-view="bilder"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Bilder</button>
+          <button aria-pressed="false" data-view="liste"><svg class="icon" aria-hidden="true"><use href="#list"/></svg>Liste</button>
+        </div>
       </div>
       <div class="machines">
-        <details class="machine">
-          <summary>
-            <span class="drawing"><img src="assets/gressklipper.png" alt="" width="480" height="270" loading="lazy"></span>
-            <span class="machine-heading"><strong>Gressklippere</strong><span class="toggle" aria-hidden="true"></span></span>
-          </summary>
+        <article class="machine" data-machine="klipper">
+          <a href="assets/maskiner/klipper-foto-1.webp">
+            <img src="assets/maskiner/klipper-foto-1.webp" width="1050" height="1400" alt="Oransje og svart gressklipper i garasjen.">
+            <h3>Gressklipper</h3>
+            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+          </a>
           <p>Klipperen startet i fjor, men nå er det stille når du drar i snora. Vi kan undersøke hva som hindrer den i å starte.</p>
-        </details>
-        <details class="machine">
-          <summary>
-            <span class="drawing"><img src="assets/motorsag.png" alt="" width="480" height="270" loading="lazy"></span>
-            <span class="machine-heading"><strong>Motorsager</strong><span class="toggle" aria-hidden="true"></span></span>
-          </summary>
+        </article>
+        <article class="machine" data-machine="motorsag">
+          <a href="assets/maskiner/motorsag-foto-1.webp">
+            <img src="assets/maskiner/motorsag-foto-1.webp" width="1050" height="1400" alt="Motorsaga på betonggulvet, sett bakfra.">
+            <h3>Motorsag</h3>
+            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+          </a>
           <p>Saga starter, men stopper så fort du slipper gassen. Vi kan prøve å finne ut hvorfor motoren går ujevnt.</p>
-        </details>
-        <details class="machine">
-          <summary>
-            <span class="drawing"><img src="assets/gresstrimmer.png" alt="" width="480" height="270" loading="lazy"></span>
-            <span class="machine-heading"><strong>Gresstrimmere</strong><span class="toggle" aria-hidden="true"></span></span>
-          </summary>
+        </article>
+        <article class="machine" data-machine="freser">
+          <a href="assets/maskiner/freser-foto-1.webp">
+            <img src="assets/maskiner/freser-foto-1.webp" width="1050" height="1400" alt="Rød snøfreser med svart utkaster i garasjen.">
+            <h3>Snøfreser</h3>
+            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+          </a>
+          <p>Motoren går, men snøfreseren vil ikke kjøre framover. Vi kan se nærmere på hva som har skjedd med framdriften.</p>
+        </article>
+        <article class="machine" data-machine="trimmer">
+          <a href="assets/maskiner/trimmer-foto-1.webp">
+            <img src="assets/maskiner/trimmer-foto-1.webp" width="1050" height="1400" alt="Gresstrimmer ved en rød trevegg i vinterlys.">
+            <h3>Gresstrimmer</h3>
+            <span class="open-icon"><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></span>
+          </a>
           <p>Trimmeren går, men tråden mates ikke ut. Vi kan se på spolen og undersøke om noe har satt seg fast i trimmerhodet.</p>
-        </details>
+        </article>
       </div>
       <p class="other"><svg class="icon" aria-hidden="true"><use href="#wrench"/></svg><span><strong>Annen småmekanikk?</strong> Vi vurderer gjerne andre småmaskiner også.</span></p>
     </section>
+
     <section class="pricing" id="pris" aria-labelledby="price-title">
       <div class="wrap price-grid">
         <div class="price-intro">
           <p class="eyebrow">Pris og avtale</p>
           <h2 id="price-title">Hva koster det?</h2>
-          <p>Vi avtaler to beløp med deg før vi begynner. Da vet du hva du betaler i begge tilfeller.</p>
+          <p>Vi avtaler to beløp med deg før vi begynner. Da vet du hva du skal betale, uansett hvordan det går.</p>
         </div>
         <dl class="rates">
-          <div><dt><svg class="icon" aria-hidden="true"><use href="#wrench"/></svg>Hvis vi ikke får det til</dt><dd>Du betaler en liten sum for tiden vi har brukt på å undersøke maskinen og prøve å reparere den.</dd></div>
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#wrench"/></svg>Hvis vi ikke får det til</dt><dd>Du betaler en liten sum for tiden vi har brukt på å finne feilen og prøve å reparere maskinen.</dd></div>
           <div><dt><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Hvis reparasjonen lykkes</dt><dd>Du betaler den høyere totalprisen vi avtalte for en vellykket reparasjon.</dd></div>
         </dl>
       </div>
     </section>
     <section class="about wrap" id="om-oss" aria-labelledby="about-title">
       <div><p class="eyebrow">Om oss</p><h2 id="about-title">Kristian &amp; Adrian</h2></div>
-      <div class="about-copy"><p>Vi er begge 13 år og har erfaring med småmekanikk. Gjennom elevbedriften vil vi bruke det vi kan og lære mer ved å skru på ekte maskiner.</p><p><strong>Vi kan ikke garantere at reparasjonen lykkes.</strong> Noen feil er større enn vi kan håndtere, selv om vi gjør et ordentlig forsøk.</p></div>
+      <div class="about-copy">
+        <p>Vi er begge 13 år og har erfaring med småmekanikk. Vi startet elevbedriften K&amp;A Småmekanikk for å bruke det vi kan og lære mer ved å skru på ekte maskiner.</p>
+        <p><strong>Vi kan ikke garantere at reparasjonen lykkes.</strong> Noen feil er større enn vi kan håndtere, selv om vi gjør et ordentlig forsøk.</p>
+      </div>
     </section>
   </main>
-  <footer>
+  <footer id="kontakt">
     <div class="wrap footer-inner">
-      <a class="brand" href="#topp" aria-label="K og A Småmekanikk, til toppen"><img src="assets/merke.svg" alt="" width="36" height="36"><span><b>K&amp;A</b><span>Småmekanikk</span></span></a>
-      <p>Konseptside for elevbedriften.</p>
-      <address class="contact" id="kontakt">
-        <strong>Kontaktinformasjon kommer.</strong>
-      </address>
+      <a class="brand" href="#topp" aria-label="K og A Småmekanikk, til toppen"><img src="assets/merke.svg" alt="" width="38" height="38"><span>K&amp;A <b>Småmekanikk</b></span></a>
+      <p><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Kontaktinformasjon kommer.</p>
+      <a class="to-top" href="#topp">Til toppen <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
+
+  <dialog class="gallery" aria-labelledby="gallery-title">
+    <button class="round dismiss" aria-label="Lukk galleri" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="gallery-photo">
+      <img class="photo" width="1050" height="1400" alt="">
+      <button class="round prev" aria-label="Forrige bilde"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="round next" aria-label="Neste bilde"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="photo-count" aria-live="polite"></span>
+    </div>
+    <div class="gallery-copy">
+      <p class="eyebrow">Fra verkstedet</p>
+      <h2 id="gallery-title"></h2>
+      <p class="example"></p>
+      <div class="thumbs" role="group" aria-label="Velg bilde"></div>
+      <a class="price-link" href="#pris">Pris og avtale <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
 </body>
 </html>
